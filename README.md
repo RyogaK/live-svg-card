@@ -2,7 +2,9 @@
 
 [日本語](README.ja.md) · [Battery example](examples/battery.yaml) · [Solar example](examples/solar.yaml)
 
-Draw a Home Assistant dashboard card in SVG. Use Jinja to set labels, colors and shapes. When a sensor changes, the card updates the existing drawing in place, so an animated flow line can keep moving while the power reading changes.
+**A small, display-only SVG card for Home Assistant.** Write one Jinja template. Keep the drawing in place as sensor values change. The module is about 8.4 kB uncompressed and has no runtime dependencies.
+
+Use it when you want to draw your own diagram with Home Assistant's Jinja functions and keep animations running without writing JavaScript. A power label and a bar can update while the dashes on the same path keep moving.
 
 ![Battery at 74% and solar output at 3.25 kW, rendered with simulated sensors](docs/preview.png)
 
@@ -44,6 +46,14 @@ template: |
 ### Connect a sensor
 
 Open [battery.yaml](examples/battery.yaml) and replace `sensor.example_battery` with a percentage sensor. For [solar.yaml](examples/solar.yaml), replace `sensor.example_solar_power_w` with a power sensor in watts and set `peak` to the bar scale. The reading can exceed the scale. To test the templates first, replace the `states(...)` expression with a number.
+
+## What changes on each update
+
+1. Home Assistant renders the whole Jinja template and sends the SVG text.
+2. The browser parses and checks the new SVG, then compares it to the visible drawing.
+3. The card edits changed attributes and text, inserting or removing elements as needed. The existing animation can continue while its path stays mounted and its animation rule stays the same.
+
+**Limits.** The full template still travels over the connection. This card does not reduce server work, control devices, fix jumps in the parent layout or repair other cards. Parsing and comparing a diagram takes time. In our [solar example](docs/alternatives.md#update-cost), replacing the whole drawing took less CPU-side update time but restarted the motion. If your current card works well, keep it.
 
 ## Card settings
 
