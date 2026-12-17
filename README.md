@@ -30,13 +30,19 @@ If the whole card disappears and reappears, check the parent layout and conditio
 
 Already using [button-card](https://custom-cards.github.io/button-card/stable/advanced/js-templates/) or [Tailwind Template Card](https://github.com/chukwudibarrah/tailwind-template-card)? Both can preserve a running SVG animation too. [See the alternatives and test results](docs/alternatives.md) before adding a dependency.
 
+<!-- ha-marketplace:exclude-start -->
+
 ## Try it
 
-1. Once the repository is public, open **Settings → Marketplace → Add from link** and enter `https://github.com/RyogaK/live-svg-card`. Select the dashboard category if asked. In HACS, add the same URL as a custom dashboard repository.
+[![Open Live SVG Card in the Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=RyogaK&repository=live-svg-card&category=plugin)
+
+1. Open **Settings → Marketplace → Add from link** and enter `https://github.com/RyogaK/live-svg-card`. Select the dashboard category if asked. In HACS, add the same URL as a custom dashboard repository.
 2. Install the card and refresh the browser. If you manage resources in YAML, register the module URL shown by the installer.
 3. Edit a dashboard and select **Add card → Live SVG Card**. The starter clock works without sensor setup. Use the code editor to customize it or paste one of the examples into a manual card.
 
-For manual installation, copy [live-svg-card.js](dist/live-svg-card.js) into `config/www/` and add `/local/live-svg-card.js` as a JavaScript module under dashboard resources. Restart Home Assistant if you just created the www directory. Refresh the browser. Use one installation method at a time.
+For manual installation, copy [live-svg-card.js](https://github.com/RyogaK/live-svg-card/releases/latest/download/live-svg-card.js) into `config/www/` and add `/local/live-svg-card.js` as a JavaScript module under dashboard resources. Restart Home Assistant if you just created the www directory. Refresh the browser. Use one installation method at a time.
+
+<!-- ha-marketplace:exclude-end -->
 
 ### A working clock
 

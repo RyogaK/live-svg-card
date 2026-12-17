@@ -32,11 +32,17 @@
 
 Home Assistant は図全体を生成して送信し、ブラウザがその全体を読んで差分を探します。通信量やサーバーの負荷を減らす仕組みはありません。親のレイアウト変更、別のカードの点滅、アニメーション自体の切り替えも防げません。ボタンや機器操作が必要なら、ほかのカードと組み合わせてください。
 
+<!-- ha-marketplace:exclude-start -->
+
 ## インストール
 
-公開後は「設定 → Marketplace → リンクから追加」に `https://github.com/RyogaK/live-svg-card` を入力します。種類を聞かれたらダッシュボードを選択します。HACS でも同じ URL からカスタムリポジトリとして追加できます。インストール後にブラウザを再読み込みしてください。リソースを YAML で管理している場合は、インストール画面に表示されたモジュール URL を登録します。
+[![Home Assistant の Marketplace で Live SVG Card を開く](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=RyogaK&repository=live-svg-card&category=plugin)
 
-手動で試す場合は [live-svg-card.js](dist/live-svg-card.js) を設定フォルダーの `www/` にコピーし、ダッシュボードのリソースに `/local/live-svg-card.js` を JavaScript モジュールとして登録します。www を初めて作成した場合は Home Assistant を再起動します。二重登録は避けてください。
+「設定 → Marketplace → リンクから追加」に `https://github.com/RyogaK/live-svg-card` を入力します。種類を聞かれたらダッシュボードを選択します。HACS でも同じ URL からカスタムリポジトリとして追加できます。インストール後にブラウザを再読み込みしてください。リソースを YAML で管理している場合は、インストール画面に表示されたモジュール URL を登録します。
+
+手動で試す場合は [live-svg-card.js](https://github.com/RyogaK/live-svg-card/releases/latest/download/live-svg-card.js) を設定フォルダーの `www/` にコピーし、ダッシュボードのリソースに `/local/live-svg-card.js` を JavaScript モジュールとして登録します。www を初めて作成した場合は Home Assistant を再起動します。二重登録は避けてください。
+
+<!-- ha-marketplace:exclude-end -->
 
 ## カードの作り方
 
