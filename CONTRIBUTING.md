@@ -18,6 +18,12 @@ git diff --check
 
 The tests load the distributed module in headless Chromium. Jinja renders the example YAML with simulated sensor values. The WebSocket subscription is simulated too. Verify the examples in Home Assistant before release. Exercise the card picker, unavailable sensors, repeated updates and view changes on narrow and wide dashboards. Check that the browser releases old subscriptions and that moving dots continue to animate.
 
+# Workflow dependencies
+
+Use the [official GitHub CLI extension](https://github.com/github/gh-actions-lock) after editing `uses` in a workflow. Run `gh actions-lock`, review the resolved commits and repository IDs, then run `gh actions-lock --verify`. Commit the workflow and `.github/workflows/actions.lock` together. Use `--verify-local` for a quick offline coverage check.
+
+The lockfile pins the HACS action's Git commit. Its upstream Docker image uses the mutable `ghcr.io/hacs/action:main` tag. Check that warning when reviewing workflow changes.
+
 # Release checklist
 
 1. Review the full Git history, author metadata, workflows and preview for private content. Confirm that the version in both npm files matches the planned release. Keep npm publishing disabled.
