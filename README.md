@@ -10,6 +10,14 @@ Use it when you want to draw your own diagram with Home Assistant's Jinja functi
 
 Both examples above run from a single JavaScript module. The number, icon and ring in the battery example all use the same reading. The solar example respects reduced motion. The cards show a dash for missing data and preserve a real zero.
 
+## Make a card with an AI assistant
+
+Give the assistant [SKILL.md](SKILL.md) and your sensor IDs, units and desired behavior. Try this prompt.
+
+> Use Live SVG Card to show sensor.example_battery in percent. Below 20%, use a warm accent. Show zero, a missing value and 100% correctly. Check at phone width and return one YAML card. Do not change Home Assistant.
+
+The [offline checker](docs/check.md) tests YAML with synthetic readings and the distributed renderer. It can write a local preview. The agent files and development tools are optional and stay outside the dashboard module.
+
 ## Which approach fits?
 
 | What changes on screen | Start with |

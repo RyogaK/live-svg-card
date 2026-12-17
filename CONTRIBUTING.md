@@ -5,10 +5,13 @@ The module in `dist/live-svg-card.js` is the source and the distributed file. Ed
 Use Node.js 22 and Python 3.11 in a clean environment.
 
 ```sh
+python3 -m venv .venv
+. .venv/bin/activate
 npm ci --ignore-scripts
 python3 -m pip install -r tests/requirements.txt
 npx --no-install playwright install chromium
 npm test
+node tools/check.mjs examples/solar.yaml
 npm run preview
 git diff --check
 ```
