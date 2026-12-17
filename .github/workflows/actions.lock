@@ -7,7 +7,6 @@ workflows:
         - 'actions/checkout@v6.1.0'
         - 'actions/setup-node@v6.5.0'
         - 'actions/setup-python@v6.3.0'
-        - 'hacs/action@main'
 dependencies:
     'actions/checkout@v6.1.0':
         ref: 'v6.1.0'
@@ -24,8 +23,3 @@ dependencies:
         commit: 'sha1-ece7cb06caefa5fff74198d8649806c4678c61a1'
         owner_id: 44036562
         repo_id: 192625525
-    'hacs/action@main':
-        ref: 'main'
-        commit: 'sha1-1ebf01c408f29afcb6406bd431bc98fd8cbb15aa'
-        owner_id: 56713226
-        repo_id: 309086557

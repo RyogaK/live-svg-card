@@ -22,7 +22,7 @@ The tests load the distributed module in headless Chromium. Jinja renders the ex
 
 Use the [official GitHub CLI extension](https://github.com/github/gh-actions-lock) after editing `uses` in a workflow. Run `gh actions-lock`, review the resolved commits and repository IDs, then run `gh actions-lock --verify`. Commit the workflow and `.github/workflows/actions.lock` together. Use `--verify-local` for a quick offline coverage check.
 
-The lockfile pins the HACS action's Git commit. Its upstream Docker image uses the mutable `ghcr.io/hacs/action:main` tag. Check that warning when reviewing workflow changes.
+The HACS step runs the [official validator image](https://github.com/hacs/integration/pkgs/container/action) directly. Its digest is pinned in the workflow because the [upstream action](https://github.com/hacs/action/blob/1ebf01c408f29afcb6406bd431bc98fd8cbb15aa/action.yml) pulls a mutable image. To update the validator, verify the image's source revision and digest, compare its inputs with the upstream action, then run **Validate** with every HACS check enabled.
 
 # Release checklist
 

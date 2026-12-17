@@ -30,6 +30,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: hacs/action@main
-        with:
-          category: plugin
+      - name: HACS action
+        uses: docker://ghcr.io/hacs/action@sha256:cd00fe11ceb74bd469c8511c32d37020c6bb42542d42d37a75be0878c28912a1
+        env:
+          INPUT_CATEGORY: plugin
+          INPUT_GITHUB_TOKEN: ${{ github.token }}
+          INPUT_COMMENT: "false"
