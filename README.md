@@ -1,0 +1,68 @@
+# Live SVG Card
+
+[日本語](README.ja.md) · [Battery example](examples/battery.yaml) · [Solar example](examples/solar.yaml)
+
+Draw a Home Assistant dashboard card in SVG. Use Jinja to set labels, colors and shapes. When a sensor changes, the card updates the existing drawing in place, so an animated flow line can keep moving while the power reading changes.
+
+![Battery at 74% and solar output at 3.25 kW, rendered with simulated sensors](docs/preview.png)
+
+Both examples above run from a single JavaScript module. The number, icon and ring in the battery example all use the same reading. The solar example respects reduced motion. The cards show a dash for missing data and preserve a real zero.
+
+## Which approach fits?
+
+| What changes on screen | Start with |
+| --- | --- |
+| Cards below an image jump while it loads | Reserve the image height with [Picture Elements](https://www.home-assistant.io/dashboards/picture-elements/) and `aspect_ratio`. Keep a placeholder when a reading is missing. |
+| One reading changes over a static drawing | Use the built-in state label or icon overlay on a fixed image. Avoid rebuilding the image URL for every value. |
+| A power bar grows, a label changes and a flow animation should keep its place | Give the SVG a constant viewBox and card ratio. Vary widths, text and classes within that drawing. Keep the animated path and its ID stable. |
+
+If the whole card disappears and reappears, check the parent layout and conditional visibility first. In-place updates only help while the card stays mounted. Compare a missing value, zero and the longest reading at phone width.
+
+Already using [button-card](https://custom-cards.github.io/button-card/stable/advanced/js-templates/) or [Tailwind Template Card](https://github.com/chukwudibarrah/tailwind-template-card)? Both can preserve a running SVG animation too. [See the alternatives and test results](docs/alternatives.md) before adding a dependency.
+
+## Try it
+
+1. Once the repository is public, open **Settings → Marketplace → Add from link** and enter `https://github.com/RyogaK/live-svg-card`. Select the dashboard category if asked. In HACS, add the same URL as a custom dashboard repository.
+2. Install the card and refresh the browser. If you manage resources in YAML, register the module URL shown by the installer.
+3. Edit a dashboard and select **Add card → Live SVG Card**. The starter clock works without sensor setup. Use the code editor to customize it or paste one of the examples into a manual card.
+
+For manual installation, copy [live-svg-card.js](dist/live-svg-card.js) into `config/www/` and add `/local/live-svg-card.js` as a JavaScript module under dashboard resources. Restart Home Assistant if you just created the www directory. Refresh the browser. Use one installation method at a time.
+
+### A working clock
+
+```yaml
+type: custom:live-svg-card
+ratio: "3/1"
+template: |
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 120">
+    <title>Local time</title>
+    <rect width="360" height="120" rx="18" fill="#102934"/>
+    <text x="180" y="76" text-anchor="middle" font-size="44" fill="#66e4be">{{ now().strftime('%H:%M') }}</text>
+  </svg>
+```
+
+### Connect a sensor
+
+Open [battery.yaml](examples/battery.yaml) and replace `sensor.example_battery` with a percentage sensor. For [solar.yaml](examples/solar.yaml), replace `sensor.example_solar_power_w` with a power sensor in watts and set `peak` to the bar scale. The reading can exceed the scale. To test the templates first, replace the `states(...)` expression with a number.
+
+## Card settings
+
+| Key | Value |
+| --- | --- |
+| `type` | `custom:live-svg-card` |
+| `template` | Required. A Home Assistant Jinja template that renders one SVG document with the SVG namespace. |
+| `ratio` | Quoted width/height, default `"3/1"`. Match the dimensions of your viewBox. |
+| `height` | Optional positive integer in CSS pixels. Overrides the ratio. |
+
+Home Assistant evaluates the template on the server and sends the full result on each update. The card checks and parses the SVG locally. It compares sibling tags and IDs and patches text and attributes. Keep IDs stable and unique, especially when inserting conditional shapes. Changing the template or replacing a shape can restart its animation. A disconnected card releases its subscription.
+
+## Drawing guidelines
+
+- Start with a `viewBox` and a descriptive `<title>`. Include the units in the accessible label. Use `|e` for sensor text and validate numeric inputs before doing arithmetic.
+- Use `g`, `path`, `rect`, `circle`, `ellipse`, `line`, `polyline`, `polygon`, `text` and `tspan`. Nested SVG viewports, `defs`, gradients, `clipPath` and fragment references such as `url(#sky)` are supported. See the [module](dist/live-svg-card.js) for the attribute list.
+- Use literal `<style>` blocks for static CSS and animations. Change classes and presentation attributes with Jinja. Dynamic stylesheets, scripts, links, images, event handlers, external paints, XML declarations and comments are rejected. Keep each render within 150,000 UTF-16 code units and 3,000 elements.
+- Review templates from others before installing them. This is a display card for trusted dashboard authors. The module has no runtime dependencies, telemetry or external data service. Use existing backend sensors for calculations that need to keep running while the dashboard is closed.
+
+If you see a template error, check the rendered output in **Developer tools → Template**. An invalid update hides the last drawing until a valid one arrives. If the card is missing, check its module resource and reload the browser.
+
+[Tests and release checklist](CONTRIBUTING.md) · [MIT license](LICENSE)

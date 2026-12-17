@@ -1,0 +1,39 @@
+type: custom:live-svg-card
+ratio: "360/172"
+template: |
+  {% set raw = states('sensor.example_solar_power_w') %}
+  {% set peak = 5000 %}
+  {% set ok = is_number(raw) and raw | float >= 0 %}
+  {% set watts = raw | float if ok else 0 %}
+  {% set share = [watts / peak, 1] | min %}
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 172">
+    <title>Solar output: {{ (watts | round(0) | int ~ ' W') if ok else 'unavailable' }}</title>
+    <style>
+      @keyframes flow { to { stroke-dashoffset: -20 } }
+      @media (prefers-reduced-motion: no-preference) {
+        .running { animation: flow 1.2s linear infinite }
+      }
+    </style>
+    <defs>
+      <linearGradient id="dawn" x2="95%" y2="100%">
+        <stop offset="0" stop-color="#fff3d8"/>
+        <stop offset="1" stop-color="#ffdab4"/>
+      </linearGradient>
+    </defs>
+    <rect width="360" height="172" rx="20" fill="url(#dawn)"/>
+    <g transform="translate(288 58)" opacity="{{ 1 if watts > 0 else 0.35 }}">
+      <circle r="21" fill="#f98135"/>
+      <path d="M0 -30V-37 M0 30V37 M-30 0H-37 M30 0H37 M21 21L26 26 M-21 -21L-26 -26 M-21 21L-26 26 M21 -21L26 -26"
+        stroke="#e97330" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <text x="26" y="41" font-size="16" fill="#814422">Solar output</text>
+    <text x="24" y="96" font-size="48" font-weight="600" fill="#39251e">{{ '%.2f' | format(watts / 1000) if ok else '—' }}<tspan dx="7" font-size="23" fill="#814422">kW</tspan></text>
+    <rect x="27" y="115" width="306" height="9" rx="4.5" fill="#e9bd91"/>
+    <rect id="power" x="27" y="115" width="{{ (306 * share) | round(2) }}" height="9" rx="4.5" fill="#e96221"/>
+    <path class="{{ 'running' if watts > 0 else 'idle' }}" d="M27 119.5H{{ 27 + 306 * share }}"
+      stroke="#ffae58" stroke-width="3" stroke-dasharray="10 10"/>
+    <g font-size="13" fill="#814422">
+      <text x="26" y="149">{{ '0' if ok else 'Unavailable' }}</text>
+      <text x="334" y="149" text-anchor="end">{{ '%g' | format(peak / 1000) }} kW</text>
+    </g>
+  </svg>

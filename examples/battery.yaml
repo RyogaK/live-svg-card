@@ -1,0 +1,29 @@
+type: custom:live-svg-card
+ratio: "360/172"
+template: |
+  {% set raw = states('sensor.example_battery') %}
+  {% set ok = is_number(raw) and 0 <= raw | float <= 100 %}
+  {% set level = raw | float if ok else 0 %}
+  {% set ink = '#fa987f' if level < 20 else '#66e4be' %}
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 172">
+    <title>Battery level: {{ (level | round(0) | int ~ '%') if ok else 'unavailable' }}</title>
+    <defs>
+      <linearGradient id="sky" x2="100%" y2="85%">
+        <stop offset="0" stop-color="#173844"/>
+        <stop offset="1" stop-color="#0c202e"/>
+      </linearGradient>
+    </defs>
+    <rect width="360" height="172" fill="url(#sky)" rx="20"/>
+    <g transform="translate(88 86)">
+      <circle r="56" fill="none" stroke="#315462" stroke-width="10"/>
+      <circle id="charge" r="56" fill="none" stroke="{{ ink }}" stroke-width="10"
+        stroke-linecap="round" transform="rotate(-90)" opacity="{{ 1 if level > 0 else 0 }}"
+        stroke-dasharray="{{ (level * 3.51858) | round(2) }} 353"/>
+      <rect x="-20" y="-12" width="37" height="24" rx="5" fill="none" stroke="#cde0e7" stroke-width="2"/>
+      <path d="M21 -4V4" fill="none" stroke="#cde0e7" stroke-width="3" stroke-linecap="round"/>
+      <rect id="cell" x="-16" y="-8" width="{{ (level * 0.29) | round(2) }}" height="16" rx="2" fill="{{ ink }}"/>
+    </g>
+    <text x="174" y="50" font-size="16" fill="#bdd5e0">Battery level</text>
+    <text id="value" x="171" y="107" font-size="52" font-weight="600" fill="#f6fbff">{{ level | round(0) | int if ok else '—' }}<tspan dx="5" font-size="25" fill="#bdd5e0">%</tspan></text>
+    <text x="174" y="138" font-size="14" fill="{{ ink if ok else '#bdd5e0' }}">{{ ('Low charge' if level < 20 else 'Charge available') if ok else 'Unavailable' }}</text>
+  </svg>
