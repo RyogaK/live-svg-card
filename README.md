@@ -32,13 +32,15 @@ Already using [button-card](https://custom-cards.github.io/button-card/stable/ad
 
 <!-- ha-marketplace:exclude-start -->
 
-## Try it
+## Install from the Marketplace
+
+1. In Home Assistant, open **Settings → Marketplace** and search for **Live SVG Card**.
+2. Install the card and refresh the browser. If you manage resources in YAML, register the module URL shown by the installer.
+3. Edit a dashboard and select **Add card → Live SVG Card**. The starter clock works without sensor setup. Use the code editor to customize it or paste one of the examples into a manual card.
 
 [![Open Live SVG Card in the Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=RyogaK&repository=live-svg-card&category=plugin)
 
-1. Open **Settings → Marketplace → Add from link** and enter `https://github.com/RyogaK/live-svg-card`. Select the dashboard category if asked. In HACS, add the same URL as a custom dashboard repository.
-2. Install the card and refresh the browser. If you manage resources in YAML, register the module URL shown by the installer.
-3. Edit a dashboard and select **Add card → Live SVG Card**. The starter clock works without sensor setup. Use the code editor to customize it or paste one of the examples into a manual card.
+If you use HACS, search for **Live SVG Card** there. If you already installed it through **Add from link**, you can keep that installation.
 
 For manual installation, copy [live-svg-card.js](https://github.com/RyogaK/live-svg-card/releases/latest/download/live-svg-card.js) into `config/www/` and add `/local/live-svg-card.js` as a JavaScript module under dashboard resources. Restart Home Assistant if you just created the www directory. Refresh the browser. Use one installation method at a time.
 

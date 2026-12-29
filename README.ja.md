@@ -34,11 +34,14 @@ Home Assistant は図全体を生成して送信し、ブラウザがその全�
 
 <!-- ha-marketplace:exclude-start -->
 
-## インストール
+## Marketplace からインストール
+
+1. Home Assistant の「設定 → Marketplace」で **Live SVG Card** を検索します。
+2. カードをインストールし、ブラウザを再読み込みします。リソースを YAML で管理している場合は、インストール画面に表示されたモジュール URL を登録します。
 
 [![Home Assistant の Marketplace で Live SVG Card を開く](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=RyogaK&repository=live-svg-card&category=plugin)
 
-「設定 → Marketplace → リンクから追加」に `https://github.com/RyogaK/live-svg-card` を入力します。種類を聞かれたらダッシュボードを選択します。HACS でも同じ URL からカスタムリポジトリとして追加できます。インストール後にブラウザを再読み込みしてください。リソースを YAML で管理している場合は、インストール画面に表示されたモジュール URL を登録します。
+HACS を使っている場合も、**Live SVG Card** で検索できます。すでに「リンクから追加」でインストールした方は、そのまま使えます。
 
 手動で試す場合は [live-svg-card.js](https://github.com/RyogaK/live-svg-card/releases/latest/download/live-svg-card.js) を設定フォルダーの `www/` にコピーし、ダッシュボードのリソースに `/local/live-svg-card.js` を JavaScript モジュールとして登録します。www を初めて作成した場合は Home Assistant を再起動します。二重登録は避けてください。
 
